@@ -51,7 +51,7 @@ async function CompaniesView({ searchParams }: { searchParams: Promise<SearchPar
         {hasFilters(filters) || any ? (
           <EmptyState title="No companies match these filters">Try a different search, or clear the filters.</EmptyState>
         ) : (
-          <EmptyState title="No companies yet">Import contacts or companies from a Clay CSV to fill this in.</EmptyState>
+          <EmptyState title="No companies yet">Import contacts or companies from a CSV to fill this in.</EmptyState>
         )}
       </>
     );

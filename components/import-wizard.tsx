@@ -98,7 +98,7 @@ export function ImportWizard({
     setError("");
     if (!file) return;
     if (!/\.(csv|txt)$/i.test(file.name)) {
-      setError("Choose a .csv file. In Clay: Actions > Export > Download CSV.");
+      setError("Choose a .csv file. Most tools and spreadsheets can export one.");
       return;
     }
     Papa.parse<string[]>(file, {
@@ -111,7 +111,7 @@ export function ImportWizard({
         }
         const headers = data[0].map((h, i) => (i === 0 ? h.replace(/^﻿/, "") : h).trim() || `Column ${i + 1}`);
         if (headers.length > 300) {
-          setError("This file has more than 300 columns. Remove some columns in Clay and export again.");
+          setError("This file has more than 300 columns. Remove some columns and export again.");
           return;
         }
         const rows = data.slice(1);
@@ -247,7 +247,7 @@ export function ImportWizard({
           <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-surface-alt px-6 py-12 text-center hover:border-accent">
             <FileUp className="h-8 w-8 text-accent" aria-hidden />
             <span className="text-base font-bold">Choose a CSV file</span>
-            <span className="text-sm text-muted">Export it from Clay with Actions &gt; Export &gt; Download CSV. Any number of columns.</span>
+            <span className="text-sm text-muted">Export it from any tool, CRM or spreadsheet. Any number of columns.</span>
             <input type="file" accept=".csv,text/csv" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
           </label>
           {error && <ErrorNote>{error}</ErrorNote>}

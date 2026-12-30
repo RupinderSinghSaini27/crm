@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Connections",
-  description: "Your contact database: people and companies from Clay, searchable in one place.",
+  description: "A CRM for your contacts and companies from any source, searchable in one place.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

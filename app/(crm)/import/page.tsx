@@ -23,7 +23,7 @@ export default function ImportPage({ searchParams }: { searchParams: Promise<Sea
     <>
       <PageHeader
         title="Import CSV"
-        description="Bring in a table you built in Clay. People already saved are updated, not duplicated."
+        description="Bring in contacts from any tool or spreadsheet. People already saved are updated, not duplicated."
       />
       <Suspense fallback={<p className="text-[15px] text-muted">Loading...</p>}>
         <ImportView searchParams={searchParams} />

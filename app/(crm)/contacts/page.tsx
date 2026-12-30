@@ -27,7 +27,7 @@ async function ContactsView({ searchParams }: { searchParams: Promise<SearchPara
     <PageHeader
       title="Contacts"
       count={`${total.toLocaleString("en-US")} ${total === 1 ? "person" : "people"}`}
-      description="Everyone you've saved from Clay or added by hand."
+      description="Everyone you've imported or added by hand."
       actions={
         <>
           <LinkButton href="/import?entity=contact">
@@ -52,7 +52,7 @@ async function ContactsView({ searchParams }: { searchParams: Promise<SearchPara
           <EmptyState title="No contacts match these filters">Try a different search, or clear the filters.</EmptyState>
         ) : (
           <EmptyState title="No contacts yet">
-            Export a table from Clay as CSV and bring it in with <strong>Import CSV</strong>, or add someone with{" "}
+            Export a CSV from any tool or spreadsheet and bring it in with <strong>Import CSV</strong>, or add someone with{" "}
             <strong>New contact</strong>.
           </EmptyState>
         )}

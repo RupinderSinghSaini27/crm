@@ -1,16 +1,16 @@
 # Connections
 
-A local contact database for people and companies exported from Clay: import, dedupe, search, filter and export them again.
+A CRM for storing, organizing and working your contacts and companies from any source, in one place.
 
 ## Why I built it
 
-I build prospect lists in Clay, but once a table is exported to CSV it ends up as one more spreadsheet. The same people show up in several files, and there is no easy way to search across them or keep notes. Connections gives every export one home on my own computer: imports merge into a single deduplicated database that I can search, segment and work from. Nothing goes to a third-party server.
+My contacts were scattered across lead-generation tools, LinkedIn exports, event lists and old spreadsheets. The same people showed up in several files, and there was no easy way to search across them, keep notes or track deals. Connections brings every source into one deduplicated database that I can search, segment and work from, and it runs on my own computer, so the data never goes to a third-party server.
 
 ## What it does
 
-- **CSV import wizard**: parses Clay exports in the browser, maps columns to fields automatically, and imports in batches of 250 rows (one transaction per batch).
+- **Import from any source**: upload a CSV from any tool or spreadsheet. The wizard parses it in the browser, matches common column names to fields automatically, and imports in batches of 250 rows (one transaction per batch).
 - **Smart dedupe**: matches contacts by email, then LinkedIn URL, then full name plus company, and companies by domain, then name. New values update a record; empty cells never erase existing data.
-- **Custom fields**: any Clay column that isn't a built-in field can become a custom field that you can show, filter and export.
+- **Custom fields**: any column that isn't a built-in field can become a custom field that you can show, filter and export.
 - **Search and filters**: free-text search plus filters by list, tag, company, title, location and date added. Filters live in the URL, so any view can be bookmarked.
 - **Contacts and companies tables**: pick which columns to show, select rows, then add them to lists, tag, delete or export in bulk.
 - **Pipeline**: a drag-and-drop deal board.
@@ -21,7 +21,7 @@ I build prospect lists in Clay, but once a table is exported to CSV it ends up a
 ## How AI is used
 
 - **Built with Claude Code**: I planned and built the app with Claude Code (Anthropic's Claude models), working as the product owner. I set the requirements, approved a written plan for each phase, and reviewed the results. Claude Code wrote the code, tests and migrations, guided by the project rules in [`CLAUDE.md`](CLAUDE.md), a planning checklist ([`planning_phase.md`](planning_phase.md)) and a security checklist ([`secure.md`](secure.md)).
-- **AI-enriched data in**: the records come from Clay, which enriches people and companies with AI and data providers. Connections is where that enriched output gets stored and used.
+- **Works with AI-enriched data**: lists enriched by AI prospecting tools import as they are. Extra columns such as AI-written company summaries become custom fields, so nothing is lost.
 - **No AI at runtime**: the app makes no model calls and needs no API keys. Search, dedupe and filtering are plain, deterministic code.
 
 ## Tech stack
@@ -71,7 +71,7 @@ You need **Node.js 24 or newer**, which includes `node:sqlite`.
    ```bash
    npm run dev
    ```
-5. Open http://127.0.0.1:3000 and go to **Import CSV** to load a Clay export.
+5. Open http://127.0.0.1:3000 and go to **Import CSV** to load your first CSV.
 
 To try it with sample data, create a test database of 270 fictional contacts and point the app at it:
 
@@ -93,7 +93,7 @@ Other commands:
 
 ## What I'd build next
 
-- **Two-way Clay sync**: pull tables from Clay's API directly instead of exporting CSVs by hand.
+- **Direct integrations**: pull contacts straight from lead-generation tools, Google Sheets and email through their APIs instead of exporting CSVs by hand.
 - **AI assistant on the data**: ask questions in plain English ("founders in fintech I haven't contacted in 30 days"), turned into the existing URL filters.
 - **AI enrichment on demand**: fill gaps or summarize a company from a contact's page with Claude.
 - **Saved views and duplicate review**: name and pin filter combinations, and review near-duplicate matches before merging.

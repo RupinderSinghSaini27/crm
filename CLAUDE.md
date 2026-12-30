@@ -3,9 +3,10 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Purpose
-Connections: a personal contact database. The user builds contact and company tables in Clay,
-exports them as CSV, imports them here, then searches, filters and exports them again. Single
-user, runs only on this computer, no login. Tabs: Dashboard, Contacts, Companies, Pipeline,
+Connections: a personal CRM for contacts and companies from any source. The user exports lists from
+lead tools (Clay, Apollo, LinkedIn) or spreadsheets as CSV, imports them here, then searches, filters
+and exports them again. Single user, runs only on this computer,
+no login. Tabs: Dashboard, Contacts, Companies, Pipeline,
 Tasks, Import CSV, Settings. High-contrast theme with a deep blue accent.
 
 ## Commands

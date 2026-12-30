@@ -56,7 +56,7 @@ async function DashboardView({ searchParams }: { searchParams: Promise<SearchPar
       <div className="rounded-lg border border-border bg-surface p-8 text-center shadow-sm">
         <h2 className="text-xl font-bold">Your contact database is empty</h2>
         <p className="mx-auto mt-2 max-w-xl text-[15px] text-muted">
-          Export a table from Clay as CSV and import it here. Every column is kept, people are linked to their
+          Export a CSV from any tool or spreadsheet and import it here. Every column is kept, people are linked to their
           companies, and importing the same person twice updates them instead of creating a duplicate.
         </p>
         <div className="mt-5 flex justify-center">
