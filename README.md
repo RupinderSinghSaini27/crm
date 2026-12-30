@@ -59,8 +59,8 @@ You need **Node.js 24 or newer**, which includes `node:sqlite`.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/RupinderSinghSaini27/clay-contacts-crm.git
-   cd clay-contacts-crm
+   git clone https://github.com/RupinderSinghSaini27/crm.git
+   cd crm
    ```
 2. Install the dependencies:
    ```bash
