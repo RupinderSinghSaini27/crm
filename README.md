@@ -35,19 +35,23 @@ I build prospect lists in Clay, but once a table is exported to CSV it ends up a
 
 ## Screenshots
 
-> Placeholders: the images go in [`/screenshots`](screenshots).
+All names, companies and emails below are fictional demo data.
 
-| Dashboard | Contacts |
+| Dashboard | Contacts (filtered by tag) |
 | --- | --- |
 | ![Dashboard](screenshots/dashboard.png) | ![Contacts table with filters](screenshots/contacts.png) |
 
-| Import wizard | Pipeline |
-| --- | --- |
-| ![CSV import wizard: column mapping](screenshots/import-mapping.png) | ![Pipeline board](screenshots/pipeline.png) |
+**Pipeline**
 
-| Contact detail | Settings |
+![Pipeline board](screenshots/pipeline.png)
+
+| Import wizard: column matching | Contact detail |
 | --- | --- |
-| ![Contact detail with timeline](screenshots/contact-detail.png) | ![Custom fields in Settings](screenshots/settings.png) |
+| ![CSV import wizard: column mapping](screenshots/import-mapping.png) | ![Contact detail with timeline](screenshots/contact-detail.png) |
+
+**Settings: custom fields, lists and backup**
+
+<img src="screenshots/settings.png" alt="Custom fields, lists and backup in Settings" width="49%">
 
 ## How to run it locally
 
