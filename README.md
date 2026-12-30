@@ -1,0 +1,104 @@
+# Connections
+
+A local contact database for people and companies exported from Clay: import, dedupe, search, filter and export them again.
+
+## Why I built it
+
+I build prospect lists in Clay, but once a table is exported to CSV it ends up as one more spreadsheet. The same people show up in several files, and there is no easy way to search across them or keep notes. Connections gives every export one home on my own computer: imports merge into a single deduplicated database that I can search, segment and work from. Nothing goes to a third-party server.
+
+## What it does
+
+- **CSV import wizard**: parses Clay exports in the browser, maps columns to fields automatically, and imports in batches of 250 rows (one transaction per batch).
+- **Smart dedupe**: matches contacts by email, then LinkedIn URL, then full name plus company, and companies by domain, then name. New values update a record; empty cells never erase existing data.
+- **Custom fields**: any Clay column that isn't a built-in field can become a custom field that you can show, filter and export.
+- **Search and filters**: free-text search plus filters by list, tag, company, title, location and date added. Filters live in the URL, so any view can be bookmarked.
+- **Contacts and companies tables**: pick which columns to show, select rows, then add them to lists, tag, delete or export in bulk.
+- **Pipeline**: a drag-and-drop deal board.
+- **Tasks and activity timeline**: follow-ups and a log of activity for each contact and company.
+- **CSV export and backup**: export the current filter or the selected rows (cells are protected against spreadsheet formula injection), and download a full database backup.
+- **Local by design**: the server listens only on `127.0.0.1` and rejects requests from other hosts (protection against DNS rebinding).
+
+## How AI is used
+
+- **Built with Claude Code**: I planned and built the app with Claude Code (Anthropic's Claude models), working as the product owner. I set the requirements, approved a written plan for each phase, and reviewed the results. Claude Code wrote the code, tests and migrations, guided by the project rules in [`CLAUDE.md`](CLAUDE.md), a planning checklist ([`planning_phase.md`](planning_phase.md)) and a security checklist ([`secure.md`](secure.md)).
+- **AI-enriched data in**: the records come from Clay, which enriches people and companies with AI and data providers. Connections is where that enriched output gets stored and used.
+- **No AI at runtime**: the app makes no model calls and needs no API keys. Search, dedupe and filtering are plain, deterministic code.
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Server Actions, Cache Components) and React 19
+- TypeScript, with [Zod 4](https://zod.dev) validating every input
+- SQLite through Node's built-in `node:sqlite` (no database driver to install), with numbered migrations
+- Tailwind CSS v4, lucide-react icons, dnd-kit for drag and drop
+- PapaParse for parsing CSV in the browser
+- Vitest for tests, ESLint for linting
+
+## Screenshots
+
+> Placeholders: the images go in [`/screenshots`](screenshots).
+
+| Dashboard | Contacts |
+| --- | --- |
+| ![Dashboard](screenshots/dashboard.png) | ![Contacts table with filters](screenshots/contacts.png) |
+
+| Import wizard | Pipeline |
+| --- | --- |
+| ![CSV import wizard: column mapping](screenshots/import-mapping.png) | ![Pipeline board](screenshots/pipeline.png) |
+
+| Contact detail | Settings |
+| --- | --- |
+| ![Contact detail with timeline](screenshots/contact-detail.png) | ![Custom fields in Settings](screenshots/settings.png) |
+
+## How to run it locally
+
+You need **Node.js 24 or newer**, which includes `node:sqlite`.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/RupinderSinghSaini27/clay-contacts-crm.git
+   cd clay-contacts-crm
+   ```
+2. Install the dependencies:
+   ```bash
+   npm install
+   ```
+3. Optional: copy `.env.example` to `.env.local` to store the database somewhere else. By default it is created at `./data/crm.db` the first time the app runs. No API keys are needed.
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+5. Open http://127.0.0.1:3000 and go to **Import CSV** to load a Clay export.
+
+To try it with sample data, create a test database of 270 fictional contacts and point the app at it:
+
+```bash
+E2E_DB_PATH=./data/demo.db npx vitest run lib/db/clay-import.test.ts
+CRM_DB_PATH=./data/demo.db npm run dev
+```
+
+Other commands:
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the test suite against an in-memory database |
+| `npm run lint` | Runs ESLint |
+| `npm run build` | Creates a production build (also type-checks) |
+| `npm start` | Serves the production build on 127.0.0.1 |
+
+> On Windows, don't put `&` in the folder path, because it breaks `npm run`.
+
+## What I'd build next
+
+- **Two-way Clay sync**: pull tables from Clay's API directly instead of exporting CSVs by hand.
+- **AI assistant on the data**: ask questions in plain English ("founders in fintech I haven't contacted in 30 days"), turned into the existing URL filters.
+- **AI enrichment on demand**: fill gaps or summarize a company from a contact's page with Claude.
+- **Saved views and duplicate review**: name and pin filter combinations, and review near-duplicate matches before merging.
+- **Multi-user mode**: move to a hosted database (such as Supabase) with authentication, so a small team can share one database.
+
+## Author
+
+**Rupinder Singh Saini**: [linkedin.com/in/byrupinder](https://linkedin.com/in/byrupinder)
+
+## License
+
+[MIT](LICENSE)
